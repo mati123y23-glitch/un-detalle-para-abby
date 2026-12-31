@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Abby ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100817;color:#ffd4eb;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(#ff72c9 1px,transparent 1px),
+ radial-gradient(#fff 1px,transparent 1px);
+ background-size:55px 55px,91px 91px;
+ opacity:.4;
+}
+.screen{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:20px;
+ position:relative;z-index:1;
+}
+#bookScreen{display:none;flex-direction:column}
+.intro{width:100%;max-width:440px;animation:appear 1.5s}
+#bouquet{
+ width:min(85vw,340px);height:auto;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 16px #ff55bd);
+ animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+ 50%{transform:translateY(-9px) rotate(2deg)}
+}
+h1{
+ color:#ff9bd3;text-shadow:0 0 12px #ff42b4;
+ font-size:30px;
+}
+.subtitle{color:#e9afd1;line-height:1.6}
+button{
+ color:#fff0fa;background:#85275e;
+ border:2px solid #ff9bd3;
+ padding:12px 20px;border-radius:5px;
+ font-family:inherit;font-size:15px;
+ box-shadow:0 0 12px #ff58bb, inset 0 0 8px #ffb1dc;
+ cursor:pointer;margin:5px;
+}
+button:active{transform:scale(.96)}
+#book{
+ width:min(94vw,470px);min-height:490px;
+ padding:30px 24px;position:relative;
+ background:linear-gradient(135deg,#ffe6f0,#f5c8dc);
+ color:#633047;
+ border:7px ridge #d66c9c;
+ box-shadow:0 0 25px #ff5ebc;
+ display:flex;align-items:center;justify-content:center;
+}
+#book:before{
+ content:"";position:absolute;left:50%;top:0;bottom:0;
+ width:3px;background:#d69ab3;opacity:.5;
+}
+.page{display:none;animation:appear .5s}
+.page.active{display:block}
+.page h2{color:#ad3977;font-size:25px}
+.page p{font-size:16px;line-height:1.8}
+.deco{font-size:25px;margin:12px}
+.controls{margin-top:15px}
+#counter{color:#ffb4df;margin:12px}
+.music{
+ border:2px solid #f68bc8;padding:14px;
+ border-radius:8px;background:#36112e;
+ box-shadow:0 0 15px #ff50b5;
+ margin-top:15px;
+}
+.music button{font-size:14px}
+.footer{color:#e6a4cf;font-style:italic}
+.petal{
+ position:fixed;top:-30px;z-index:4;
+ pointer-events:none;animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-height:700px){
+ #book{min-height:410px;padding:20px}
+ .page p{font-size:14px;line-height:1.6}
+ #bouquet{width:min(70vw,270px)}
+}
+</style>
+</head>
+<body>
+
+<!-- INICIO -->
+<div class="screen" id="flowerScreen">
+ <div class="intro">
+
+  <canvas id="bouquet" width="120" height="145"></canvas>
+
+  <h1>Un pequeño detalle para Abby</h1>
+  <p class="subtitle">
+   Hay algo que quiero decirte antes de terminar este año... ♡
+  </p>
+  <button onclick="openBook()">♡ Abrir libro ♡</button>
+ </div>
+</div>
+
+<!-- LIBRO -->
+<div class="screen" id="bookScreen">
+
+ <div id="book">
+
+  <section class="page active">
+   <div class="deco">🌷 🦋 🌷</div>
+   <h2>Para alguien especial</h2>
+   <h1 style="color:#ad3977;font-size:42px">Abby</h1>
+   <p>Un pequeño libro lleno de palabras que quizás nunca te dije, pero que quería que supieras.</p>
+   <div class="deco">♡ ✨ ♡</div>
+   <p><i>Con cariño, para ti...</i></p>
+  </section>
+
+  <section class="page">
+   <div class="deco">🌸</div>
+   <h2>Un pequeño detalle</h2>
+   <p>Hay personas que llegan a nuestra vida y, sin darse cuenta, dejan momentos que merecen ser recordados.</p>
+   <p>Abby, quería regalarte algo diferente para cerrar este año.</p>
+   <p>Quizás no hablemos tanto como antes, pero eso no significa que no valore los momentos que compartimos.</p>
+   <div class="deco">♡</div>
+  </section>
+
+  <section class="page">
+   <div class="deco">🦋</div>
+   <h2>Gracias</h2>
+   <p>Quiero agradecerte por haber estado cuando más te necesitaba.</p>
+   <p>Tal vez no te lo dije en su momento, pero tu compañía, tus palabras y esos pequeños detalles significaron mucho para mí.</p>
+   <p>Gracias por escucharme, por los momentos compartidos y por hacer que algunos días fueran mejores sin siquiera darte cuenta.</p>
+   <div class="deco">🌷</div>
+  </section>
+
+  <section class="page">
+   <div class="deco">🌹</div>
+   <h2>Aunque no hablemos...</h2>
+   <p>Sé que a veces las cosas cambian, que las conversaciones se hacen menos frecuentes y que cada persona sigue su propio camino.</p>
+   <p>Aunque ya no hablemos como antes, quiero que sepas que guardo con cariño los recuerdos y que no me arrepiento de haberte conocido.</p>
+   <div class="deco">♡</div>
+  </section>
+
+  <section class="page">
+   <div class="deco">✨ 🌸 ✨</div>
+   <h2>Un nuevo año</h2>
+   <p>Espero que este nuevo año esté lleno de oportunidades, alegrías, sueños cumplidos y personas que te hagan sentir especial.</p>
+   <p>Deseo que nunca te falten motivos para sonreír y que todo aquello que tanto deseas poco a poco se haga realidad.</p>
+   <div class="deco">🦋</div>
+  </section>
+
+  <section class="page">
+   <div class="deco">🌷 ♡ 🌷</div>
+   <h2>Con mucho cariño</h2>
+   <p>Abby, gracias por formar parte de mi año.</p>
+   <p>No sé qué pasará más adelante ni si volveremos a hablar como antes, pero sí sé que siempre recordaré con mucho cariño los momentos que compartimos.</p>
+   <p>Gracias por estar cuando más te necesitaba, por tu compañía y por cada pequeño detalle que, aunque quizás no lo notaste, significó muchísimo para mí.</p>
+   <p>Espero que la vida te regale cosas maravillosas, que cumplas tus sueños y que nunca pierdas esa luz tan bonita que te hace ser tú.</p>
+   <p style="color:#a52e70;font-weight:bold">
+    Aunque el tiempo pase y las cosas cambien, siempre tendrás un bonito lugar entre mis recuerdos. ♡
+   </p>
+   <div class="deco">🌸 🦋 🌸</div>
+   <p><i>Con mucho cariño...</i></p>
+  </section>
+
+ </div>
+
+ <div class="controls">
+  <button onclick="previousPage()">← Anterior</button>
+  <button onclick="nextPage()">Siguiente →</button>
+ </div>
+
+ <div id="counter">Portada · 1 / 6</div>
+
+ <div class="music">
+  🎵 BBY ROMEO · Rusowsky & Ralphie Choo
+  <br>
+  <button id="musicButton" onclick="toggleMusic()">
+   ▶ Reproducir música
+  </button>
+ </div>
+
+ <p class="footer">Hecho con cariño para Abby ♡</p>
+</div>
+
+<audio id="song" loop>
+ <source src="bby-romeo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// RAMO PIXEL ART
+const canvas=document.getElementById("bouquet");
+const ctx=canvas.getContext("2d");
+ctx.imageSmoothingEnabled=false;
+
+function pixel(x,y,w,h,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x,y,w,h);
+}
+
+function flower(x,y,color){
+ const light="#ffc1e0";
+ const dark="#a82c69";
+ pixel(x-7,y-9,14,14,color);
+ pixel(x-11,y-5,6,9,light);
+ pixel(x+5,y-5,6,9,light);
+ pixel(x-6,y-13,12,5,light);
+ pixel(x-5,y+5,10,5,dark);
+ pixel(x-2,y-3,5,5,"#ffe0a4");
+}
+
+function drawBouquet(){
+ ctx.clearRect(0,0,120,145);
+
+ // Tallos
+ for(let i=0;i<7;i++){
+  pixel(56+i*2,70,2,42,"#346344");
+ }
+ // Hojas
+ pixel(32,77,16,5,"#4f9859");
+ pixel(34,82,10,5,"#39734b");
+ pixel(78,76,14,5,"#4f9859");
+ pixel(76,81,10,5,"#39734b");
+
+ // Flores
+ flower(27,43,"#e85c9e");
+ flower(45,32,"#f58bbd");
+ flower(65,27,"#df5798");
+ flower(86,40,"#f58bbd");
+ flower(99,56,"#d94e90");
+ flower(47,60,"#ed78aa");
+ flower(70,57,"#e45d9b");
+ flower(83,69,"#f58bbd");
+ flower(26,65,"#f18bb9");
+
+ // Mariposa azul
+ pixel(57,12,6,5,"#4d8be5");
+ pixel(64,8,7,7,"#579cf6");
+ pixel(60,18,7,5,"#2560b4");
+ pixel(62,12,2,9,"#19264f");
+
+ // Envoltura
+ pixel(17,78,86,5,"#e9a4c3");
+ pixel(23,83,74,5,"#d67da6");
+ pixel(29,88,62,5,"#d88bab");
+ pixel(35,93,50,5,"#c8799b");
+ pixel(41,98,38,5,"#c8799b");
+ pixel(47,103,26,5,"#b96c91");
+ pixel(51,108,18,5,"#ad6389");
+ pixel(54,113,12,6,"#a95e83");
+
+ // Lazo
+ pixel(55,117,10,6,"#fff0ec");
+ pixel(44,115,11,7,"#f6d2dd");
+ pixel(65,115,11,7,"#f6d2dd");
+ pixel(50,122,5,8,"#e9b7c9");
+ pixel(61,122,5,8,"#e9b7c9");
+ pixel(56,121,6,5,"#fff1f3");
+}
+drawBouquet();
+
+// LIBRO
+let currentPage=0;
+const pages=document.querySelectorAll(".page");
+const song=document.getElementById("song");
+const musicButton=document.getElementById("musicButton");
+
+function openBook(){
+ const screen=document.getElementById("flowerScreen");
+ screen.style.transition="opacity 1s,transform 1s";
+ screen.style.opacity="0";
+ screen.style.transform="scale(.8)";
+
+ setTimeout(()=>{
+  screen.style.display="none";
+  document.getElementById("bookScreen").style.display="flex";
+  createPetals();
+ },900);
+}
+
+function showPage(){
+ pages.forEach((p,i)=>{
+  p.classList.toggle("active",i===currentPage);
+ });
+ const names=[
+  "Portada","Un pequeño detalle","Gracias",
+  "Aunque no hablemos","Un nuevo año","Con mucho cariño"
+ ];
+ document.getElementById("counter").textContent=
+ names[currentPage]+" · "+(currentPage+1)+" / 6";
+}
+
+function nextPage(){
+ if(currentPage<pages.length-1)currentPage++;
+ else currentPage=0;
+ showPage();
+}
+function previousPage(){
+ if(currentPage>0)currentPage--;
+ showPage();
+}
+
+function toggleMusic(){
+ if(song.paused){
+  song.play().then(()=>{
+   musicButton.textContent="⏸ Pausar música";
+  }).catch(()=>{
+   alert("Sube bby-romeo.mp3 a tu repositorio de GitHub.");
+  });
+ }else{
+  song.pause();
+  musicButton.textContent="▶ Reproducir música";
+ }
+}
+
+function createPetals(){
+ const symbols=["🌸","🌷","🦋","✦","♡"];
+ setInterval(()=>{
+  const p=document.createElement("span");
+  p.className="petal";
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(7+Math.random()*7)+"s";
+  p.style.fontSize=(14+Math.random()*14)+"px";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),15000);
+ },650);
+}
+</script>
+</body>
+</html>
